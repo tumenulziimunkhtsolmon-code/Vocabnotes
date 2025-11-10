@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Self Test | Vocab Notes</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テスト | Vocab Notes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family:'Klee One','Hiragino Sans','Noto Sans JP',sans-serif; background:#fafafa; color:#333; }
+    .card { border:1px solid #e5e7eb; border-radius:12px; padding:20px; background:#fff; margin-bottom:20px; }
+    .soft-btn { border:1px solid #ccc; border-radius:8px; padding:6px 16px; background:#f9f9f9; transition:.2s; }
+    .soft-btn:hover { background:#f0f0f0; }
+  </style>
 </head>
 <body>
+
   <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
     <div class="max-w-5xl mx-auto flex justify-between items-center py-4 px-5">
       <h1 class="text-xl font-semibold">🌿 Vocab Notes</h1>
@@ -22,56 +28,90 @@
   </header>
 
   <section class="max-w-5xl mx-auto px-6 py-16 text-center">
-    <h2 class="text-2xl font-semibold mb-6">🧠 Self Test</h2>
-    <div id="quiz" class="card max-w-md mx-auto">
-      <p id="question" class="text-xl font-bold mb-3">努力</p>
-      <div id="choices" class="flex flex-col gap-3"></div>
-      <p id="result" class="text-sm mt-4"></p>
-      <button onclick="nextQuestion()" class="soft-btn mt-5">次の問題</button>
-    </div>
+    <h2 class="text-2xl font-semibold mb-6">意味を選んでみよう！</h2>
+    <div id="quizContainer"></div>
+    <button id="restartBtn" class="soft-btn mt-6">もう一度</button>
   </section>
 
   <footer class="text-center text-xs text-gray-500 py-10 border-t border-gray-200">
-    © 2025 Vocab Notes | Handmade by Caven 🌿
+    ©  中央情報専門学校１年生　ツォルモン🌿
   </footer>
 
-  <script src="vocab.js"></script>
   <script>
-    let current = 0;
-    const questionEl = document.getElementById('question');
-    const choicesEl = document.getElementById('choices');
-    const resultEl = document.getElementById('result');
+    const VOCAB = [
+    { ja: "努力", kana: "どりょく", en: "effort" },
+    { ja: "希望", kana: "きぼう", en: "hope" },
+    { ja: "平和", kana: "へいわ", en: "peace" },
+    { ja: "自然", kana: "しぜん", en: "nature" },
+    { ja: "感謝", kana: "かんしゃ", en: "gratitude" },
+    { ja: "勇気", kana: "ゆうき", en: "courage" },
+    { ja: "友情", kana: "ゆうじょう", en: "friendship" },
+    { ja: "未来", kana: "みらい", en: "future" },
+    { ja: "愛情", kana: "あいじょう", en: "affection" },
+    { ja: "経験", kana: "けいけん", en: "experience" },
+    { ja: "約束", kana: "やくそく", en: "promise" },
+    { ja: "幸運", kana: "こううん", en: "good luck" },
+    { ja: "自由", kana: "じゆう", en: "freedom" },
+    { ja: "信頼", kana: "しんらい", en: "trust" },
+    { ja: "目標", kana: "もくひょう", en: "goal" },
+    { ja: "努力家", kana: "どりょくか", en: "hard worker" },
+    { ja: "勉強", kana: "べんきょう", en: "study" },
+    { ja: "練習", kana: "れんしゅう", en: "practice" },
+    { ja: "成長", kana: "せいちょう", en: "growth" },
+    { ja: "変化", kana: "へんか", en: "change" },
+    { ja: "感動", kana: "かんどう", en: "emotion" },
+    { ja: "旅", kana: "たび", en: "journey" },
+    { ja: "挑戦", kana: "ちょうせん", en: "challenge" },
+    { ja: "時間", kana: "じかん", en: "time" },
+    { ja: "成功", kana: "せいこう", en: "success" },
+    { ja: "夢", kana: "ゆめ", en: "dream" },
+    { ja: "笑顔", kana: "えがお", en: "smile" },
+    { ja: "音楽", kana: "おんがく", en: "music" },
+    { ja: "家族", kana: "かぞく", en: "family" },
+    { ja: "安心", kana: "あんしん", en: "relief" }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const restartBtn = document.getElementById('restartBtn');
 
     function shuffle(arr) {
       return arr.sort(() => Math.random() - 0.5);
     }
 
-    function nextQuestion() {
-      resultEl.textContent = '';
-      const q = VOCAB[Math.floor(Math.random() * VOCAB.length)];
-      const correct = q.en;
-      questionEl.textContent = q.ja;
-      const options = shuffle([
-        correct,
-        ...shuffle(VOCAB)
-          .filter(v => v.en !== correct)
-          .slice(0, 3)
-          .map(v => v.en)
-      ]);
+    function createQuiz() {
+      quizContainer.innerHTML = '';
+      const questions = shuffle(VOCAB).slice(0, 5);
 
-      choicesEl.innerHTML = '';
-      options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.textContent = opt;
-        btn.className = 'soft-btn';
-        btn.onclick = () => {
-          resultEl.textContent = opt === correct ? '✅ 正解！' : `❌ 不正解 (${correct})`;
-        };
-        choicesEl.appendChild(btn);
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card text-left';
+        card.innerHTML = `<div class="font-bold mb-2">${idx + 1}. ${q.ja} (${q.kana})</div>`;
+
+        const options = shuffle(VOCAB).slice(0, 3).map(v => v.en);
+        if (!options.includes(q.en)) options[Math.floor(Math.random() * 3)] = q.en;
+
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.className = 'soft-btn m-1';
+          btn.onclick = () => {
+            if (opt === q.en) {
+              btn.style.background = '#d1fae5';
+              btn.style.borderColor = '#34d399';
+            } else {
+              btn.style.background = '#fee2e2';
+              btn.style.borderColor = '#f87171';
+            }
+          };
+          card.appendChild(btn);
+        });
+
+        quizContainer.appendChild(card);
       });
     }
 
-    nextQuestion();
+    restartBtn.addEventListener('click', createQuiz);
+    createQuiz();
   </script>
 </body>
 </html>
