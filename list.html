@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>単語リスト | Vocab Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto flex justify-between items-center py-4 px-5">
+      <h1 class="text-xl font-semibold">🌿 Vocab Notes</h1>
+      <nav class="hidden md:flex gap-5 text-sm">
+        <a href="index.html" class="hover:underline">ホーム</a>
+        <a href="list.html" class="hover:underline font-bold">単語リスト</a>
+        <a href="flash.html" class="hover:underline">フラッシュカード</a>
+        <a href="test.html" class="hover:underline">テスト</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="max-w-5xl mx-auto px-6 py-10">
+    <h3 class="text-lg font-semibold mb-4 text-gray-700">単語リスト（30語）</h3>
+    <div id="vocabList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+  </section>
+
+  <script>
+    const VOCAB = [
+      { ja: "努力", kana: "どりょく", en: "effort" },
+      { ja: "希望", kana: "きぼう", en: "hope" },
+      { ja: "平和", kana: "へいわ", en: "peace" },
+      { ja: "自然", kana: "しぜん", en: "nature" },
+      { ja: "感謝", kana: "かんしゃ", en: "gratitude" },
+      { ja: "勇気", kana: "ゆうき", en: "courage" },
+      { ja: "友情", kana: "ゆうじょう", en: "friendship" },
+      { ja: "未来", kana: "みらい", en: "future" },
+      { ja: "愛情", kana: "あいじょう", en: "affection" },
+      { ja: "経験", kana: "けいけん", en: "experience" },
+      { ja: "約束", kana: "やくそく", en: "promise" },
+      { ja: "幸運", kana: "こううん", en: "good luck" },
+      { ja: "自由", kana: "じゆう", en: "freedom" },
+      { ja: "信頼", kana: "しんらい", en: "trust" },
+      { ja: "目標", kana: "もくひょう", en: "goal" },
+      { ja: "努力家", kana: "どりょくか", en: "hard worker" },
+      { ja: "勉強", kana: "べんきょう", en: "study" },
+      { ja: "練習", kana: "れんしゅう", en: "practice" },
+      { ja: "成長", kana: "せいちょう", en: "growth" },
+      { ja: "変化", kana: "へんか", en: "change" },
+      { ja: "感動", kana: "かんどう", en: "emotion" },
+      { ja: "旅", kana: "たび", en: "journey" },
+      { ja: "挑戦", kana: "ちょうせん", en: "challenge" },
+      { ja: "時間", kana: "じかん", en: "time" },
+      { ja: "成功", kana: "せいこう", en: "success" },
+      { ja: "夢", kana: "ゆめ", en: "dream" },
+      { ja: "笑顔", kana: "えがお", en: "smile" },
+      { ja: "音楽", kana: "おんがく", en: "music" },
+      { ja: "家族", kana: "かぞく", en: "family" },
+      { ja: "安心", kana: "あんしん", en: "relief" }
+    ];
+
+    const listEl = document.getElementById('vocabList');
+    VOCAB.forEach(v => {
+      const div = document.createElement('div');
+      div.className = 'card text-center';
+      div.innerHTML = `
+        <div class="text-xl font-bold mb-1">${v.ja}</div>
+        <div class="text-gray-600 mb-1">${v.kana}</div>
+        <div class="text-gray-500 text-sm">${v.en}</div>`;
+      listEl.appendChild(div);
+    });
+  </script>
+</body>
+</html>

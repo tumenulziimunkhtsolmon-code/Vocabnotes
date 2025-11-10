@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self Test | Vocab Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto flex justify-between items-center py-4 px-5">
+      <h1 class="text-xl font-semibold">🌿 Vocab Notes</h1>
+      <nav class="hidden md:flex gap-5 text-sm">
+        <a href="index.html" class="hover:underline">ホーム</a>
+        <a href="list.html" class="hover:underline">単語リスト</a>
+        <a href="flash.html" class="hover:underline">フラッシュカード</a>
+        <a href="test.html" class="hover:underline text-green-700 font-bold">テスト</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="max-w-5xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-2xl font-semibold mb-6">🧠 Self Test</h2>
+    <div id="quiz" class="card max-w-md mx-auto">
+      <p id="question" class="text-xl font-bold mb-3">努力</p>
+      <div id="choices" class="flex flex-col gap-3"></div>
+      <p id="result" class="text-sm mt-4"></p>
+      <button onclick="nextQuestion()" class="soft-btn mt-5">次の問題</button>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-gray-500 py-10 border-t border-gray-200">
+    © 2025 Vocab Notes | Handmade by Caven 🌿
+  </footer>
+
+  <script src="vocab.js"></script>
+  <script>
+    let current = 0;
+    const questionEl = document.getElementById('question');
+    const choicesEl = document.getElementById('choices');
+    const resultEl = document.getElementById('result');
+
+    function shuffle(arr) {
+      return arr.sort(() => Math.random() - 0.5);
+    }
+
+    function nextQuestion() {
+      resultEl.textContent = '';
+      const q = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+      const correct = q.en;
+      questionEl.textContent = q.ja;
+      const options = shuffle([
+        correct,
+        ...shuffle(VOCAB)
+          .filter(v => v.en !== correct)
+          .slice(0, 3)
+          .map(v => v.en)
+      ]);
+
+      choicesEl.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.className = 'soft-btn';
+        btn.onclick = () => {
+          resultEl.textContent = opt === correct ? '✅ 正解！' : `❌ 不正解 (${correct})`;
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    nextQuestion();
+  </script>
+</body>
+</html>

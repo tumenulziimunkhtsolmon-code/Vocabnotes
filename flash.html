@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>フラッシュカード | Vocab Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto flex justify-between items-center py-4 px-5">
+      <h1 class="text-xl font-semibold">🌿 Vocab Notes</h1>
+      <nav class="hidden md:flex gap-5 text-sm">
+        <a href="Jvocab.html" class="hover:underline">ホーム</a>
+        <a href="list.html" class="hover:underline">単語リスト</a>
+        <a href="flash.html" class="hover:underline text-green-700 font-bold">フラッシュカード</a>
+        <a href="selfcheck.html" class="hover:underline">テスト</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="max-w-5xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-2xl font-semibold mb-6">今日のフラッシュカード</h2>
+    <div class="card inline-block">
+      <div id="word" class="text-4xl font-bold mb-1">努力</div>
+      <div id="kana" class="text-gray-600 mb-1">どりょく</div>
+      <div id="meaning" class="text-gray-500 text-sm">effort</div>
+      <button onclick="nextCard()" class="soft-btn mt-4">次のカード</button>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-gray-500 py-10 border-t border-gray-200">
+    © 2025 Vocab Notes | Handmade by Caven 🌿
+  </footer>
+
+  <script src="vocab.js"></script>
+  <script>
+    let index = 0;
+    const wordEl = document.getElementById('word');
+    const kanaEl = document.getElementById('kana');
+    const meaningEl = document.getElementById('meaning');
+
+    function nextCard() {
+      index = (index + 1) % VOCAB.length;
+      const v = VOCAB[index];
+      wordEl.textContent = v.ja;
+      kanaEl.textContent = v.kana;
+      meaningEl.textContent = v.en;
+    }
+  </script>
+</body>
+</html>
+
