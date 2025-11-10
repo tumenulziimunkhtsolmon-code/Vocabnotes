@@ -1,19 +1,51 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>フラッシュカード | Vocab Notes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Klee One', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      background: #fff;
+      padding: 60px 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+    }
+    .soft-btn {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 8px 18px;
+      background: #f9f9f9;
+      transition: background 0.2s ease;
+    }
+    .soft-btn:hover {
+      background: #f0f0f0;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Header -->
   <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
     <div class="max-w-5xl mx-auto flex justify-between items-center py-4 px-5">
-      <h1 class="text-xl font-semibold">🌿 Vocab Notes</h1>
+      <h1 class="text-xl font-semibold tracking-tight">🌿 Vocab Notes</h1>
       <nav class="hidden md:flex gap-5 text-sm">
-        <a href="Jvocab.html" class="hover:underline">ホーム</a>
+        <a href="index.html" class="hover:underline">ホーム</a>
         <a href="list.html" class="hover:underline">単語リスト</a>
         <a href="flash.html" class="hover:underline text-green-700 font-bold">フラッシュカード</a>
         <a href="selfcheck.html" class="hover:underline">テスト</a>
@@ -21,35 +53,106 @@
     </div>
   </header>
 
+  <!-- Flashcard Section -->
   <section class="max-w-5xl mx-auto px-6 py-16 text-center">
-    <h2 class="text-2xl font-semibold mb-6">今日のフラッシュカード</h2>
-    <div class="card inline-block">
-      <div id="word" class="text-4xl font-bold mb-1">努力</div>
-      <div id="kana" class="text-gray-600 mb-1">どりょく</div>
-      <div id="meaning" class="text-gray-500 text-sm">effort</div>
-      <button onclick="nextCard()" class="soft-btn mt-4">次のカード</button>
+    <h2 class="text-2xl font-bold mb-6">フラッシュカードで単語を覚えよう 🌱</h2>
+
+    <div id="flashCard" class="card mx-auto w-full max-w-md">
+      <div id="word" class="text-4xl font-bold mb-3">努力</div>
+      <div id="kana" class="text-gray-600 mb-2 hidden">どりょく</div>
+      <div id="meaning" class="text-gray-500 text-sm hidden">effort</div>
+    </div>
+
+    <div class="flex justify-center gap-4 mt-6">
+      <button onclick="prevCard()" class="soft-btn">← 前へ</button>
+      <button onclick="nextCard()" class="soft-btn">次へ →</button>
     </div>
   </section>
 
+  <!-- Footer -->
   <footer class="text-center text-xs text-gray-500 py-10 border-t border-gray-200">
-    © 2025 Vocab Notes | Handmade by Caven 🌿
+    ©  中央情報専門学校１年生　ツォルモン🌿
   </footer>
 
-  <script src="vocab.js"></script>
   <script>
+    const VOCAB = [
+      { ja: "努力", kana: "どりょく", en: "effort" },
+      { ja: "希望", kana: "きぼう", en: "hope" },
+      { ja: "平和", kana: "へいわ", en: "peace" },
+      { ja: "自然", kana: "しぜん", en: "nature" },
+      { ja: "感謝", kana: "かんしゃ", en: "gratitude" },
+      { ja: "勇気", kana: "ゆうき", en: "courage" },
+      { ja: "友情", kana: "ゆうじょう", en: "friendship" },
+      { ja: "未来", kana: "みらい", en: "future" },
+      { ja: "愛情", kana: "あいじょう", en: "affection" },
+      { ja: "経験", kana: "けいけん", en: "experience" },
+      { ja: "約束", kana: "やくそく", en: "promise" },
+      { ja: "幸運", kana: "こううん", en: "good luck" },
+      { ja: "自由", kana: "じゆう", en: "freedom" },
+      { ja: "信頼", kana: "しんらい", en: "trust" },
+      { ja: "目標", kana: "もくひょう", en: "goal" },
+      { ja: "努力家", kana: "どりょくか", en: "hard worker" },
+      { ja: "勉強", kana: "べんきょう", en: "study" },
+      { ja: "練習", kana: "れんしゅう", en: "practice" },
+      { ja: "成長", kana: "せいちょう", en: "growth" },
+      { ja: "変化", kana: "へんか", en: "change" },
+      { ja: "感動", kana: "かんどう", en: "emotion" },
+      { ja: "旅", kana: "たび", en: "journey" },
+      { ja: "挑戦", kana: "ちょうせん", en: "challenge" },
+      { ja: "時間", kana: "じかん", en: "time" },
+      { ja: "成功", kana: "せいこう", en: "success" },
+      { ja: "夢", kana: "ゆめ", en: "dream" },
+      { ja: "笑顔", kana: "えがお", en: "smile" },
+      { ja: "音楽", kana: "おんがく", en: "music" },
+      { ja: "家族", kana: "かぞく", en: "family" },
+      { ja: "安心", kana: "あんしん", en: "relief" }
+    ];
+
     let index = 0;
+    let clickStage = 0;
+
     const wordEl = document.getElementById('word');
     const kanaEl = document.getElementById('kana');
     const meaningEl = document.getElementById('meaning');
+    const cardEl = document.getElementById('flashCard');
 
-    function nextCard() {
-      index = (index + 1) % VOCAB.length;
+    cardEl.addEventListener('click', () => {
+      if (clickStage === 0) {
+        kanaEl.classList.remove('hidden');
+        clickStage = 1;
+      } else if (clickStage === 1) {
+        meaningEl.classList.remove('hidden');
+        clickStage = 2;
+      } else {
+        nextCard();
+      }
+    });
+
+    function updateCard() {
       const v = VOCAB[index];
       wordEl.textContent = v.ja;
       kanaEl.textContent = v.kana;
       meaningEl.textContent = v.en;
+      kanaEl.classList.add('hidden');
+      meaningEl.classList.add('hidden');
+      clickStage = 0;
     }
+
+    function nextCard() {
+      index = (index + 1) % VOCAB.length;
+      updateCard();
+    }
+
+    function prevCard() {
+      index = (index - 1 + VOCAB.length) % VOCAB.length;
+      updateCard();
+    }
+
+    updateCard();
   </script>
+
 </body>
 </html>
+
+
 
